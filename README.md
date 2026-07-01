@@ -1,42 +1,89 @@
+# SMS Spam Detection using NLP
+
 ## Project Overview
-• Created a machine learning model that **detects/classifies a SMS into SPAM or HAM (normal) based on the textual data using Natural Language Processing.**<br/>
-• **Engineered features like word_count, contains_currency_symbol, and contains_number** from the text SMS.
+This project focuses on building an intelligent SMS spam detection system using **Natural Language Processing (NLP)** and **Machine Learning**. It classifies incoming text messages as **Spam** or **Ham (Legitimate)** by analyzing their textual content and extracting meaningful features.
 
-## How will this project help?
-• This project **helps in filtering/cleaning the SMS from the phone.**
+## Objective
+The primary objective of this project is to automatically identify unwanted spam messages, helping users maintain a cleaner and safer messaging experience.
 
-## Resources Used
-• Packages: **pandas, numpy, sklearn, matplotlib, seaborn, nltk.**<br/>
-• Dataset by **UCI Machine Learing on Kaggle**: https://www.kaggle.com/uciml/sms-spam-collection-dataset
+## Technologies Used
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- NLTK
+
+## Dataset
+The model is trained using the **SMS Spam Collection Dataset** available on Kaggle.
+
+Dataset:
+https://www.kaggle.com/uciml/sms-spam-collection-dataset
 
 ## Exploratory Data Analysis (EDA)
-• **Exploring NaN values** in dataset<br/>
-• **Plotted countplot** for SMS labels Spam vs. Ham
+
+The dataset was analyzed to understand its characteristics before model development.
+
+- Checked for missing values and data consistency.
+- Visualized the distribution of Spam and Ham messages.
 
 ## Feature Engineering
-• Handling imbalanced dataset using Oversampling<br/>
-![SpamVsHam](readme-resources/svh.png)<br/>
-• **Creating new features** from existing features e.g. **word_count, contains_currency_symbol, contains_numbers**, etc.<br/>
-![word_count](readme-resources/word_count.png)<br/>
+
+Several additional features were extracted from the SMS text to improve classification performance.
+
+- Applied oversampling to address class imbalance.
+
+![SpamVsHam](readme-resources/svh.png)
+
+- Generated features such as:
+  - Word Count
+  - Presence of Currency Symbols
+  - Presence of Numerical Values
+
+![word_count](readme-resources/word_count.png)
+
 ![currency_numbers](readme-resources/currency_numbers.png)
 
-## Data Cleaning
-• Removing special character and numbers using regular expression<br/>
-• Converting the entire sms into lower case<br/>
-• Tokenizing the sms by words<br/>
-• Removing the stop words<br/>
-• Lemmatizing the words<br/>
-• Joining the lemmatized words<br/>
-• Building a corpus of messages
+## Text Preprocessing
 
-## Model Building and Evaluation
-**Metric: F1-Score**<br/>
-• Multinomial Naive Bayes: 0.943<br/>
-• Decision Tree: 0.98<br/>
-• **Random Forest: 0.994**<br/>
-• Voting (Decision Tree + Multinomial Naive Bayes): 0.98<br/>
-![matrix](readme-resources/cm.png)<br/>
-_**Note: Evaluation scores are obtained using cross validation.**_
+The following preprocessing steps were performed before training the models:
 
-## Model Prediction
+- Removed special characters and unwanted symbols
+- Converted text to lowercase
+- Tokenized messages into individual words
+- Removed stopwords
+- Applied lemmatization
+- Reconstructed cleaned sentences
+- Built a processed text corpus for feature extraction
+
+## Model Training and Evaluation
+
+The performance of multiple machine learning algorithms was evaluated using the **F1-Score** through cross-validation.
+
+| Model | F1-Score |
+|--------|---------:|
+| Multinomial Naive Bayes | 0.943 |
+| Decision Tree | 0.980 |
+| Random Forest | **0.994** |
+| Voting Classifier | 0.980 |
+
+The confusion matrix below illustrates the classification performance of the best-performing model.
+
+![matrix](readme-resources/cm.png)
+
+> **Note:** All reported evaluation scores were obtained using cross-validation.
+
+## Prediction
+
+After training, the model can classify any new SMS message as either **Spam** or **Ham**.
+
 ![Prediction](readme-resources/prediction.PNG)
+
+## Future Enhancements
+
+- Compare additional machine learning models.
+- Deploy the model using Streamlit or Flask.
+- Add real-time SMS prediction through a web interface.
+- Improve preprocessing with advanced NLP techniques.
+- Optimize performance using hyperparameter tuning.
